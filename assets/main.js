@@ -544,7 +544,7 @@ async function exportEvents() {
     // === Fallback: Clipboard ===
     try {
         await navigator.clipboard.writeText(jsonStr);
-        alert("已复制完整 JSON 配置！\\n请打开 E:\\\\Myblogs\\\\0r4n9ler\\\\assets\\\\events.json 并覆盖内容以永久保存。");
+        alert("已复制完整 JSON 配置！\\n本地运行时请启动 node server.js 后重试以直接写入 assets/events.json；线上请通过 /admin/ 或手动更新仓库中的 assets/events.json。");
     } catch (err) {
         console.error(err);
         alert("复制失败，请查看控制台");
@@ -836,7 +836,7 @@ async function exportPosts() {
     // === Fallback: Clipboard ===
     try {
         await navigator.clipboard.writeText(jsonStr);
-        alert("已复制完整文章 JSON！\\n请覆盖 assets/posts.json。\\n注意：新文章的内容直接嵌入在 JSON 中，这是为了方便单文件迁移。如果你希望保持 posts/ 目录整洁，请手动将 content 内容移动到 .md 文件并更新 JSON 的 file 字段。");
+        alert("已复制完整文章 JSON！\\n本地运行时请启动 node server.js 后重试以直接写入 assets/posts.json；线上请通过 /admin/ 或手动更新仓库中的 assets/posts.json。\\n提示：使用 file 字段引用 posts/ 目录下的 .md 文件，便于维护。");
     } catch (e) {
         console.error(e);
         alert("复制失败");

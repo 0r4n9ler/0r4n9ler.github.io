@@ -12,8 +12,8 @@
 body {
     background-color: var(--bg-color);
     
-    /* === 背景图路径 (保持不动) === */
-    background-image: url('/img/cover.jpg');
+    /* === 背景图路径 (相对路径，兼容本地与 GitHub Pages) === */
+    background-image: url('../img/cover.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
