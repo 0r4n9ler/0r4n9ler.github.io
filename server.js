@@ -31,13 +31,14 @@ const server = http.createServer((req, res) => {
         req.on('end', () => {
             try {
                 const data = JSON.parse(body);
-                // Basic validation
-                if (!data || !Array.isArray(data.events)) {
-                    throw new Error("Invalid format: expected { events: [] }");
+                // Accept both { events: [] } and a bare array; normalize on disk
+                const events = Array.isArray(data) ? data : (data && Array.isArray(data.events) ? data.events : null);
+                if (!events) {
+                    throw new Error("Invalid format: expected { events: [] } or []");
                 }
                 const filePath = path.join(ROOT, 'assets', 'events.json');
-                fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
-                console.log(`[OK] Saved events.json (${data.events.length} items)`);
+                fs.writeFileSync(filePath, JSON.stringify({ events }, null, 2), 'utf8');
+                console.log(`[OK] Saved events.json (${events.length} items)`);
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ success: true, message: 'Events saved to disk' }));
             } catch (err) {
@@ -56,13 +57,14 @@ const server = http.createServer((req, res) => {
         req.on('end', () => {
             try {
                 const data = JSON.parse(body);
-                // Basic validation
-                if (!data || !Array.isArray(data.posts)) {
-                    throw new Error("Invalid format: expected { posts: [] }");
+                // Accept both { posts: [] } and a bare array; normalize on disk
+                const posts = Array.isArray(data) ? data : (data && Array.isArray(data.posts) ? data.posts : null);
+                if (!posts) {
+                    throw new Error("Invalid format: expected { posts: [] } or []");
                 }
                 const filePath = path.join(ROOT, 'assets', 'posts.json');
-                fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
-                console.log(`[OK] Saved posts.json (${data.posts.length} items)`);
+                fs.writeFileSync(filePath, JSON.stringify({ posts }, null, 2), 'utf8');
+                console.log(`[OK] Saved posts.json (${posts.length} items)`);
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ success: true, message: 'Posts saved to disk' }));
             } catch (err) {
